@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FluxSkyDev | Desenvolvimento Web Premium</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #030303;
+      color: white;
+      overflow-x: hidden;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      background:
+        radial-gradient(circle at top left, rgba(168,85,247,0.25), transparent 25%),
+        radial-gradient(circle at bottom right, rgba(139,92,246,0.2), transparent 30%),
+        linear-gradient(to bottom, #030303, #0a0a0a);
+      z-index: -2;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      z-index: -1;
+      opacity: 0.3;
+    }
+
+    header {
+      position: fixed;
+      width: 100%;
+      top: 0;
+      left: 0;
+      padding: 22px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      backdrop-filter: blur(18px);
+      background: rgba(0,0,0,0.35);
+      border-bottom: 1px solid rgba(168,85,247,0.2);
+      z-index: 1000;
+    }
+
+    .logo {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 30px;
+      font-weight: 900;
+      color: #a855f7;
+      text-shadow: 0 0 18px rgba(192,132,252,0.8);
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 30px;
+      transition: 0.3s;
+      position: relative;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      color: #a855f7;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 60px;
+      padding: 150px 8% 80px;
+    }
+
+    .hero-text {
+      max-width: 700px;
+    }
+
+    .hero-text h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 82px;
+      line-height: 1;
+      margin-bottom: 25px;
+      text-transform: uppercase;
+      background: linear-gradient(to right, #ffffff, #a855f7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-text p {
+      color: #d4d4d8;
+      font-size: 19px;
+      line-height: 1.8;
+      margin-bottom: 40px;
+      max-width: 650px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 16px 32px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-weight: 700;
+      transition: 0.3s;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #9333ea, #6d28d9);
+      color: white;
+      box-shadow: 0 0 30px rgba(147,51,234,0.5);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-5px) scale(1.03);
+      box-shadow: 0 0 45px rgba(147,51,234,0.8);
+    }
+
+    .btn-secondary {
+      border: 1px solid rgba(255,255,255,0.12);
+      color: white;
+      background: rgba(255,255,255,0.03);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255,255,255,0.1);
+    }
+
+    .hero-card {
+      width: 420px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(168,85,247,0.3);
+      border-radius: 28px;
+      padding: 30px;
+      backdrop-filter: blur(18px);
+      box-shadow: 0 10px 40px rgba(0,0,0,0.45);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: '';
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      background: rgba(168,85,247,0.2);
+      border-radius: 50%;
+      top: -50px;
+      right: -50px;
+      filter: blur(20px);
+    }
+
+    .window-bar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .window-bar span {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+    }
+
+    .red { background: #ef4444; }
+    .yellow { background: #eab308; }
+    .green { background: #22c55e; }
+
+    .hero-card h3 {
+      margin-bottom: 20px;
+      font-family: 'Orbitron', sans-serif;
+      color: #d8b4fe;
+      font-size: 24px;
+    }
+
+    .code {
+      background: #020204;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 18px;
+      padding: 20px;
+      color: #d4d4d8;
+      line-height: 1.9;
+      font-size: 14px;
+    }
+
+    section {
+      padding: 110px 8%;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 70px;
+    }
+
+    .section-title h2 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 52px;
+      margin-bottom: 15px;
+      color: #a855f7;
+    }
+
+    .section-title p {
+      color: #b4b4c5;
+      max-width: 700px;
+      margin: auto;
+      line-height: 1.8;
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 28px;
+    }
+
+    .service-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(168,85,247,0.15);
+      padding: 35px;
+      border-radius: 24px;
+      transition: 0.35s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(168,85,247,0.15), transparent);
+      opacity: 0;
+      transition: 0.3s;
+    }
+
+    .service-card:hover::before {
+      opacity: 1;
+    }
+
+    .service-card:hover {
+      transform: translateY(-10px);
+      border-color: #a855f7;
+      box-shadow: 0 0 35px rgba(168,85,247,0.2);
+    }
+
+    .icon {
+      font-size: 48px;
+      margin-bottom: 18px;
+    }
+
+    .service-card h3 {
+      font-size: 24px;
+      margin-bottom: 14px;
+    }
+
+    .service-card p {
+      color: #c9c9d6;
+      line-height: 1.8;
+    }
+
+    .portfolio {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px;
+    }
+
+    .portfolio-item {
+      height: 260px;
+      border-radius: 24px;
+      overflow: hidden;
+      position: relative;
+      background: linear-gradient(135deg, #0f0f10, #050505);
+      border: 1px solid rgba(168,85,247,0.2);
+      transition: 0.3s;
+    }
+
+    .portfolio-item:hover {
+      transform: scale(1.03);
+      box-shadow: 0 0 40px rgba(168,85,247,0.25);
+    }
+
+    .portfolio-item::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.85), transparent);
+    }
+
+    .portfolio-content {
+      position: absolute;
+      bottom: 25px;
+      left: 25px;
+      z-index: 2;
+    }
+
+    .portfolio-content h4 {
+      font-size: 28px;
+      margin-bottom: 6px;
+    }
+
+    .portfolio-content p {
+      color: #d4d4d8;
+    }
+
+    .about {
+      text-align: center;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    .about h2 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 52px;
+      color: #a855f7;
+      margin-bottom: 20px;
+    }
+
+    .about p {
+      line-height: 2;
+      color: #cfcfe1;
+      font-size: 18px;
+    }
+
+    .cta {
+      text-align: center;
+      background: linear-gradient(135deg, rgba(168,85,247,0.12), rgba(0,0,0,0.2));
+      border-top: 1px solid rgba(168,85,247,0.15);
+      border-bottom: 1px solid rgba(168,85,247,0.15);
+    }
+
+    .cta h2 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 58px;
+      margin-bottom: 20px;
+    }
+
+    .cta p {
+      color: #d4d4d8;
+      max-width: 700px;
+      margin: auto;
+      line-height: 1.8;
+      margin-bottom: 35px;
+    }
+
+    footer {
+      padding: 45px 8%;
+      text-align: center;
+      color: #8f8fa3;
+      background: #020103;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 24px;
+      padding: 0 8% 80px;
+      margin-top: -30px;
+    }
+
+    .stat-box {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.06);
+      padding: 35px;
+      border-radius: 24px;
+      text-align: center;
+      transition: 0.3s;
+      backdrop-filter: blur(10px);
+    }
+
+    .stat-box:hover {
+      transform: translateY(-8px);
+      border-color: rgba(168,85,247,0.45);
+      box-shadow: 0 10px 35px rgba(0,0,0,0.35);
+    }
+
+    .stat-box h3 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 38px;
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+
+    .stat-box p {
+      color: #b4b4c5;
+      font-size: 16px;
+    }
+
+    .why {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px;
+      margin-top: 60px;
+    }
+
+    .why-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.05);
+      padding: 35px;
+      border-radius: 24px;
+      transition: 0.3s;
+    }
+
+    .why-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(168,85,247,0.4);
+    }
+
+    .why-card h3 {
+      font-size: 24px;
+      margin-bottom: 15px;
+    }
+
+    .why-card p {
+      color: #cfcfe1;
+      line-height: 1.9;
+    }
+
+    .process {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+      margin-top: 60px;
+    }
+
+    .process-card {
+      background: rgba(255,255,255,0.03);
+      border-radius: 22px;
+      padding: 35px;
+      border: 1px solid rgba(255,255,255,0.05);
+      position: relative;
+    }
+
+    .process-number {
+      font-size: 48px;
+      font-family: 'Orbitron', sans-serif;
+      color: rgba(168,85,247,0.25);
+      margin-bottom: 15px;
+    }
+
+    .process-card h3 {
+      margin-bottom: 12px;
+      font-size: 22px;
+    }
+
+    .process-card p {
+      color: #cfcfe1;
+      line-height: 1.8;
+    }
+
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px;
+      margin-top: 60px;
+    }
+
+    .testimonial {
+      background: rgba(255,255,255,0.03);
+      border-radius: 24px;
+      padding: 35px;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .testimonial p {
+      color: #d4d4d8;
+      line-height: 1.9;
+      margin-bottom: 20px;
+    }
+
+    .testimonial h4 {
+      font-size: 18px;
+    }
+
+    .testimonial span {
+      color: #9f9fb2;
+      font-size: 14px;
+    }
+
+    @media(max-width: 980px) {
+
+      .hero {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .hero-text h1 {
+        font-size: 56px;
+      }
+
+      .buttons {
+        justify-content: center;
+      }
+
+      .hero-card {
+        width: 100%;
+      }
+
+    }
+
+    @media(max-width: 650px) {
+
+      nav {
+        display: none;
+      }
+
+      .hero-text h1 {
+        font-size: 42px;
+      }
+
+      .section-title h2,
+      .about h2,
+      .cta h2 {
+        font-size: 36px;
+      }
+
+    }
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">FluxSkyDev</div>
+
+    <nav>
+      <a href="#servicos">Serviços</a>
+      <a href="#portfolio">Projetos</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+
+    <div class="hero-text">
+
+      <h1>
+        DESIGN QUE
+        <br>
+        VENDE
+      </h1>
+
+      <p>
+        A FluxSkyDev desenvolve sites premium para empresas, marcas e profissionais que querem presença digital forte, moderna e profissional. Design refinado, alta performance e experiência visual de alto nível.
+      </p>
+
+      <div class="buttons">
+        <a href="https://wa.me/5519995084406" class="btn btn-primary">
+          Chamar no WhatsApp
+        </a>
+
+        <a href="#portfolio" class="btn btn-secondary">
+          Ver Projetos
+        </a>
+      </div>
+
+    </div>
+
+    <div class="hero-card">
+
+      <div class="window-bar">
+        <span class="red"></span>
+        <span class="yellow"></span>
+        <span class="green"></span>
+      </div>
+
+      <h3>FluxSkyDev.exe</h3>
+
+      <div class="code">
+&lt;body&gt;<br>
+&nbsp;&nbsp;&lt;h1&gt;Futuro Digital&lt;/h1&gt;<br>
+&nbsp;&nbsp;&lt;p&gt;UI moderna + Performance&lt;/p&gt;<br>
+&nbsp;&nbsp;&lt;button&gt;Entrar no futuro&lt;/button&gt;<br>
+&lt;/body&gt;
+      </div>
+
+    </div>
+
+  </section>
+
+  <section class="stats">
+
+    <div class="stat-box">
+      <h3>100%</h3>
+      <p>Responsivo</p>
+    </div>
+
+    <div class="stat-box">
+      <h3>Premium</h3>
+      <p>Design moderno</p>
+    </div>
+
+    <div class="stat-box">
+      <h3>24/7</h3>
+      <p>Suporte online</p>
+    </div>
+
+    <div class="stat-box">
+      <h3>SEO</h3>
+      <p>Estrutura otimizada</p>
+    </div>
+
+  </section>
+
+  <section id="servicos">
+
+    <div class="section-title">
+      <h2>O Que A FluxSkyDev Entrega</h2>
+
+      <p>
+        Projetos desenvolvidos com foco em credibilidade, conversão e aparência profissional para destacar sua marca no mercado digital.
+      </p>
+    </div>
+
+    <div class="services">
+
+      <div class="service-card">
+        <div class="icon">⚡</div>
+        <h3>Landing Pages</h3>
+        <p>
+          Páginas modernas feitas para chamar atenção e converter visitantes em clientes.
+        </p>
+      </div>
+
+      <div class="service-card">
+        <div class="icon">🛸</div>
+        <h3>Sites Institucionais</h3>
+        <p>
+          Sites modernos e elegantes para empresas, negócios locais e marcas pessoais.
+        </p>
+      </div>
+
+      <div class="service-card">
+        <div class="icon">📱</div>
+        <h3>Responsividade</h3>
+        <p>
+          Sites perfeitos em celular, tablet e computador.
+        </p>
+      </div>
+
+      <div class="service-card">
+        <div class="icon">🚀</div>
+        <h3>Alta Performance</h3>
+        <p>
+          Carregamento rápido e experiência otimizada para impressionar usuários.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <section id="portfolio">
+
+    <div class="section-title">
+      <h2>Projetos & Conceitos</h2>
+
+      <p>
+        Estilos premium desenvolvidos para negócios modernos.
+      </p>
+    </div>
+
+    <div class="portfolio">
+
+      <div class="portfolio-item">
+        <div class="portfolio-content">
+          <h4>BlackWave Store</h4>
+          E-commerce premium
+        </div>
+      </div>
+
+      <div class="portfolio-item">
+        <div class="portfolio-content">
+          <h4>Vision Studio</h4>
+          Landing page moderna
+        </div>
+      </div>
+
+      <div class="portfolio-item">
+        <div class="portfolio-content">
+          <h4>Prime Business</h4>
+          Site empresarial elegante
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <section>
+
+    <div class="section-title">
+      <h2>Por Que Escolher A FluxSkyDev</h2>
+
+      <p>
+        Um site não deve apenas existir. Ele precisa transmitir confiança, profissionalismo e gerar resultados reais.
+      </p>
+    </div>
+
+    <div class="why">
+
+      <div class="why-card">
+        <h3>Design Premium</h3>
+        <p>
+          Interfaces modernas e elegantes inspiradas em grandes empresas e agências digitais.
+        </p>
+      </div>
+
+      <div class="why-card">
+        <h3>Experiência Responsiva</h3>
+        <p>
+          Seu site perfeito em qualquer tela, entregando ótima experiência para todos os usuários.
+        </p>
+      </div>
+
+      <div class="why-card">
+        <h3>Performance</h3>
+        <p>
+          Sites rápidos e otimizados para melhorar retenção e credibilidade da marca.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <section>
+
+    <div class="section-title">
+      <h2>Como Funciona</h2>
+
+      <p>
+        Processo simples, rápido e profissional do início ao lançamento do projeto.
+      </p>
+    </div>
+
+    <div class="process">
+
+      <div class="process-card">
+        <div class="process-number">01</div>
+        <h3>Planejamento</h3>
+        <p>
+          Entendimento do projeto, identidade visual e objetivos da marca.
+        </p>
+      </div>
+
+      <div class="process-card">
+        <div class="process-number">02</div>
+        <h3>Design</h3>
+        <p>
+          Criação de um layout moderno e visualmente profissional.
+        </p>
+      </div>
+
+      <div class="process-card">
+        <div class="process-number">03</div>
+        <h3>Desenvolvimento</h3>
+        <p>
+          Desenvolvimento otimizado com foco em velocidade e responsividade.
+        </p>
+      </div>
+
+      <div class="process-card">
+        <div class="process-number">04</div>
+        <h3>Lançamento</h3>
+        <p>
+          Publicação do site pronto para impressionar clientes.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <section>
+
+    <div class="section-title">
+      <h2>Feedbacks</h2>
+
+      <p>
+        Alguns exemplos de como clientes enxergam a experiência FluxSkyDev.
+      </p>
+    </div>
+
+    <div class="testimonial-grid">
+
+      <div class="testimonial">
+        <p>
+          “O visual ficou extremamente profissional. Nosso negócio passou muito mais credibilidade online.”
+        </p>
+
+        <h4>Lucas Andrade</h4>
+        <span>Empresário</span>
+      </div>
+
+      <div class="testimonial">
+        <p>
+          “Site rápido, moderno e muito acima do que eu esperava. Atendimento excelente.”
+        </p>
+
+        <h4>Mariana Costa</h4>
+        <span>Social Media</span>
+      </div>
+
+      <div class="testimonial">
+        <p>
+          “A identidade visual ficou perfeita. Parece site de empresa grande.”
+        </p>
+
+        <h4>Felipe Moura</h4>
+        <span>Loja Online</span>
+      </div>
+
+    </div>
+
+  </section>
+
+  <section class="about" id="sobre">
+
+    <h2>Sobre A FluxSkyDev</h2>
+
+    <p>
+      A FluxSkyDev foi criada por Gabriel de Arruda Ferreira com o objetivo de desenvolver sites modernos, rápidos e visualmente profissionais. Cada projeto é pensado para transmitir autoridade, valor e confiança para o cliente final.
+    </p>
+
+  </section>
+
+  <section class="cta" id="contato">
+
+    <h2>Seu site precisa parecer profissional.</h2>
+
+    <p>
+      Crie uma presença digital forte com um site moderno, elegante e preparado para transformar visitantes em clientes.
+    </p>
+
+    <a href="https://wa.me/5519995084406" class="btn btn-primary">
+      WhatsApp: (19) 99508-4406
+    </a>
+
+  </section>
+
+  <footer>
+    © 2026 FluxSkyDev — Gabriel de Arruda Ferreira
+  </footer>
+
+</body>
+</html>
